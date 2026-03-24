@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes-friz</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <h1>📒 Notes-friz</h1>
+      <div class="tab-row">
+        <button onclick="showTab('login')" id="tab-login" class="tab active">Sign In</button>
+        <button onclick="showTab('signup')" id="tab-signup" class="tab">Sign Up</button>
+      </div>
+
+      <div id="form-login">
+        <input id="login-email" type="email" placeholder="Email" class="inp">
+        <input id="login-pass" type="password" placeholder="Password" class="inp">
+        <button onclick="doLogin()" class="btn-primary">Sign In</button>
+        <p id="login-err" class="err"></p>
+      </div>
+
+      <div id="form-signup" style="display:none">
+        <input id="su-name" type="text" placeholder="Name" class="inp">
+        <input id="su-email" type="email" placeholder="Email" class="inp">
+        <input id="su-pass" type="password" placeholder="Password" class="inp">
+        <button onclick="doSignup()" class="btn-primary">Sign Up</button>
+        <p id="signup-err" class="err"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SCREEN -->
+  <div id="app-screen" style="display:none">
+    <aside class="sidebar">
+      <div class="logo">📒 Notes-friz</div>
+      <p id="user-email" class="user-info"></p>
+      <nav id="nav-links"></nav>
+      <button onclick="doLogout()" class="btn-logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+
+      <div id="page-create" class="page">
+        <h2>Create Note</h2>
+        <input id="note-title" type="text" placeholder="Title" class="inp">
+        <textarea id="note-content" placeholder="Write your note..." class="inp" rows="6"></textarea>
+        <button onclick="doCreateNote()" class="btn-primary">Save Note</button>
+        <div id="create-msg"></div>
+      </div>
+
+      <div id="page-notes" class="page" style="display:none">
+        <h2>My Notes</h2>
+        <div id="notes-grid"></div>
+      </div>
+
+      <div id="page-admin-users" class="page" style="display:none">
+        <h2>All Users</h2>
+        <div id="admin-users-list"></div>
+      </div>
+
+      <div id="page-admin-notes" class="page" style="display:none">
+        <h2>All Notes</h2>
+        <div id="admin-notes-list"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

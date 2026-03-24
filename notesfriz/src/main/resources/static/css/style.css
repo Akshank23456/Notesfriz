@@ -1,0 +1,50 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f0f4f8; color: #1a1a2e; }
+
+/* Auth */
+#auth-screen { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.auth-card { background: white; padding: 2rem; border-radius: 12px; width: 360px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.auth-card h1 { text-align: center; margin-bottom: 1.5rem; color: #17375e; font-size: 1.8rem; }
+.tab-row { display: flex; margin-bottom: 1.5rem; }
+.tab { flex: 1; padding: 0.5rem; border: none; background: #f0f4f8; cursor: pointer; font-size: 1rem; }
+.tab.active { background: #2e75b6; color: white; border-radius: 6px; }
+
+/* Inputs & Buttons */
+.inp { width: 100%; padding: 0.7rem 1rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: Arial, sans-serif; }
+.inp:focus { outline: none; border-color: #2e75b6; }
+textarea.inp { resize: vertical; }
+.btn-primary { width: 100%; padding: 0.8rem; background: #2e75b6; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+.btn-primary:hover { background: #17375e; }
+.err { color: #c00000; font-size: 0.85rem; margin-top: 0.5rem; }
+
+/* App Layout */
+#app-screen { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: #17375e; color: white; padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1rem; position: fixed; top: 0; left: 0; bottom: 0; }
+.logo { font-size: 1.3rem; font-weight: bold; }
+.user-info { font-size: 0.78rem; opacity: 0.7; word-break: break-all; }
+.nav-btn { display: block; width: 100%; padding: 0.6rem 1rem; background: transparent; color: white; border: none; text-align: left; cursor: pointer; border-radius: 6px; font-size: 0.95rem; }
+.nav-btn:hover, .nav-btn.active { background: #2e75b6; }
+.btn-logout { margin-top: auto; padding: 0.6rem 1rem; background: #c00000; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.btn-logout:hover { background: #9b0000; }
+.main-content { margin-left: 220px; flex: 1; padding: 2rem; overflow-y: auto; }
+.main-content h2 { color: #17375e; margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+/* Note Cards */
+#notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.note-card { background: white; border-radius: 10px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #2e75b6; }
+.note-card h3 { color: #17375e; margin-bottom: 0.5rem; font-size: 1rem; }
+.note-card p { color: #595959; font-size: 0.9rem; margin-bottom: 0.8rem; line-height: 1.5; }
+.note-card .meta { font-size: 0.75rem; color: #999; margin-bottom: 0.6rem; }
+.btn-delete { padding: 0.35rem 0.8rem; background: #fce8e6; color: #c00000; border: 1px solid #f4b8b4; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+.btn-delete:hover { background: #c00000; color: white; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+th { background: #17375e; color: white; padding: 0.8rem 1rem; text-align: left; font-size: 0.9rem; }
+td { padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f0f6fb; }
+
+/* Messages */
+.success-msg { margin-top: 1rem; padding: 0.8rem 1rem; background: #e2efda; color: #1e7145; border-radius: 6px; font-size: 0.9rem; }
+.error-msg { margin-top: 1rem; padding: 0.8rem 1rem; background: #fce8e6; color: #c00000; border-radius: 6px; font-size: 0.9rem; }
